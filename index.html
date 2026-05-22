@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>MoneyQuest AI</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <div class="grain-background"></div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <header class="app-topbar">
+    <div class="brand-lockup">
+      <div class="brand-symbol">$</div>
+
+      <div>
+        <h1>MoneyQuest AI</h1>
+        <p>Budget smarter. Save faster. Build financial confidence.</p>
+      </div>
+    </div>
+
+    <nav class="top-nav" aria-label="MoneyQuest navigation">
+      <a href="#wealth-command">Command</a>
+      <a href="#money-map">Money Map</a>
+      <a href="#budget-lab">Budget Lab</a>
+      <a href="#savings-vault">Savings Vault</a>
+      <a href="#debt-strategy">Debt Strategy</a>
+      <a href="#money-report">Report</a>
+    </nav>
+
+    <div class="top-actions">
+      <button class="theme-button" id="themeToggleButton" type="button" aria-label="Switch theme">
+        <span class="theme-icon">🌙</span>
+        <span class="theme-label">Dark</span>
+      </button>
+
+      <button class="secondary-button" id="loadDemoButton" type="button">
+        Load Demo
+      </button>
+
+      <button class="primary-button" id="exportCsvButton" type="button">
+        Export CSV
+      </button>
+    </div>
+  </header>
+
+  <main class="app-workspace">
+
+    <section class="wealth-command" id="wealth-command">
+
+      <div class="wealth-hero">
+        <p class="eyebrow">Personal Finance Command Center</p>
+
+        <h2>Your money deserves a plan, not panic.</h2>
+
+        <p>
+          MoneyQuest AI helps you organize income, bills, spending, savings goals,
+          debt payoff, and financial priorities so every dollar has a job.
+        </p>
+
+        <div class="hero-actions">
+          <button class="primary-button" id="scrollToMoneyMapButton" type="button">
+            Build Money Map
+          </button>
+
+          <button class="soft-button" id="scrollToBudgetButton" type="button">
+            Add Spending
+          </button>
+        </div>
+      </div>
+
+      <aside class="financial-score-card">
+        <p class="eyebrow">Financial Clarity Score</p>
+
+        <div class="score-circle">
+          <span id="clarityScoreDisplay">0</span>
+          <small>/100</small>
+        </div>
+
+        <p id="clarityMessage">
+          Add income, budget categories, transactions, goals, or debts to calculate your financial clarity score.
+        </p>
+      </aside>
+
+    </section>
+
+    <section class="snapshot-grid" aria-label="Financial snapshot">
+
+      <article class="snapshot-card income-card">
+        <span>Monthly Income</span>
+        <strong id="monthlyIncomeDisplay">$0</strong>
+        <p>Money available this month</p>
+      </article>
+
+      <article class="snapshot-card spending-card">
+        <span>Total Spending</span>
+        <strong id="totalSpendingDisplay">$0</strong>
+        <p>Tracked expenses</p>
+      </article>
+
+      <article class="snapshot-card cash-card">
+        <span>Remaining Cash</span>
+        <strong id="remainingCashDisplay">$0</strong>
+        <p>Income minus spending</p>
+      </article>
+
+      <article class="snapshot-card savings-card">
+        <span>Savings Progress</span>
+        <strong id="savingsProgressDisplay">0%</strong>
+        <p>Across active goals</p>
+      </article>
+
+      <article class="snapshot-card debt-card">
+        <span>Total Debt</span>
+        <strong id="totalDebtDisplay">$0</strong>
+        <p>Tracked payoff balances</p>
+      </article>
+
+    </section>
+
+    <section class="money-map" id="money-map">
+
+      <div class="section-heading">
+        <p class="eyebrow">Money Map</p>
+        <h2>Set your monthly financial base</h2>
+        <p>
+          Start with your income and money priorities. This gives MoneyQuest AI context for smarter recommendations.
+        </p>
+      </div>
+
+      <form id="moneySetupForm" class="money-setup-form">
+
+        <div class="field">
+          <label for="budgetMonth">Budget Month</label>
+          <input type="month" id="budgetMonth">
+        </div>
+
+        <div class="field">
+          <label for="monthlyIncome">Monthly Income</label>
+          <input type="number" id="monthlyIncome" placeholder="Example: 3200">
+        </div>
+
+        <div class="field">
+          <label for="monthlySavingsTarget">Savings Target</label>
+          <input type="number" id="monthlySavingsTarget" placeholder="Example: 600">
+        </div>
+
+        <div class="field">
+          <label for="emergencyFundTarget">Emergency Fund Goal</label>
+          <input type="number" id="emergencyFundTarget" placeholder="Example: 5000">
+        </div>
+
+        <div class="field">
+          <label for="budgetStyle">Budget Style</label>
+          <select id="budgetStyle">
+            <option value="Balanced">Balanced</option>
+            <option value="Aggressive Saver">Aggressive Saver</option>
+            <option value="Debt Payoff Focus">Debt Payoff Focus</option>
+            <option value="Survival Mode">Survival Mode</option>
+            <option value="Vacation Goal Mode">Vacation Goal Mode</option>
+          </select>
+        </div>
+
+        <div class="field wide">
+          <label for="moneyNotes">Money Notes</label>
+          <textarea id="moneyNotes" placeholder="Example: I want to save more, reduce impulse spending, and build a cushion."></textarea>
+        </div>
+
+        <button class="primary-button" type="submit">
+          Save Money Map
+        </button>
+
+      </form>
+
+    </section>
+
+    <section class="ai-money-coach">
+
+      <div class="coach-panel">
+        <div class="coach-title">
+          <div class="coach-icon">AI</div>
+
+          <div>
+            <p class="eyebrow">AI Money Coach</p>
+            <h2>Your next best money move</h2>
+          </div>
+        </div>
+
+        <div class="coach-main-message">
+          <p id="moneyCoachInsight">
+            Add your income, budget categories, spending, savings goals, or debts to generate a personalized money recommendation.
+          </p>
+        </div>
+
+        <div class="coach-mini-grid">
+
+          <article>
+            <span>Spending Signal</span>
+            <p id="spendingSignalInsight">
+              Spending patterns will appear here after you track expenses.
+            </p>
+          </article>
+
+          <article>
+            <span>Savings Strategy</span>
+            <p id="savingsStrategyInsight">
+              Savings recommendations will appear here after you create goals.
+            </p>
+          </article>
+
+          <article>
+            <span>Debt Focus</span>
+            <p id="debtFocusInsight">
+              Debt payoff guidance will appear here after you add debts.
+            </p>
+          </article>
+
+        </div>
+      </div>
+
+      <div class="money-priority-card">
+        <p class="eyebrow">Priority Queue</p>
+        <h2>What needs attention first?</h2>
+        <p>
+          MoneyQuest ranks your most important financial actions based on spending, savings, and debt data.
+        </p>
+
+        <div class="priority-list" id="priorityList">
+          <div class="empty-priority">
+            Add money data to build your priority queue.
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="budget-lab" id="budget-lab">
+
+      <div class="section-heading">
+        <p class="eyebrow">Budget Lab</p>
+        <h2>Build your spending system</h2>
+        <p>
+          Create spending categories and track transactions so you can see where your money is going.
+        </p>
+      </div>
+
+      <div class="budget-grid">
+
+        <form id="categoryForm" class="form-card">
+          <h3>Add Budget Category</h3>
+
+          <div class="field">
+            <label for="categoryName">Category Name</label>
+            <input type="text" id="categoryName" placeholder="Example: Groceries" required>
+          </div>
+
+          <div class="field">
+            <label for="categoryLimit">Monthly Limit</label>
+            <input type="number" id="categoryLimit" placeholder="Example: 450" required>
+          </div>
+
+          <div class="field">
+            <label for="categoryType">Category Type</label>
+            <select id="categoryType">
+              <option value="Needs">Needs</option>
+              <option value="Wants">Wants</option>
+              <option value="Savings">Savings</option>
+              <option value="Debt">Debt</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="categoryPriority">Priority</label>
+            <select id="categoryPriority">
+              <option value="High">High Priority</option>
+              <option value="Medium">Medium Priority</option>
+              <option value="Low">Low Priority</option>
+            </select>
+          </div>
+
+          <div class="form-actions">
+            <button class="primary-button" id="categorySubmitButton" type="submit">
+              Add Category
+            </button>
+
+            <button class="secondary-button hidden" id="cancelCategoryEditButton" type="button">
+              Cancel Edit
+            </button>
+          </div>
+        </form>
+
+        <form id="transactionForm" class="form-card featured-form">
+          <h3>Track Spending</h3>
+
+          <div class="field">
+            <label for="transactionDate">Date</label>
+            <input type="date" id="transactionDate">
+          </div>
+
+          <div class="field">
+            <label for="transactionName">Transaction Name</label>
+            <input type="text" id="transactionName" placeholder="Example: Grocery run" required>
+          </div>
+
+          <div class="field">
+            <label for="transactionCategory">Category</label>
+            <input type="text" id="transactionCategory" placeholder="Example: Groceries" required>
+          </div>
+
+          <div class="field">
+            <label for="transactionAmount">Amount</label>
+            <input type="number" id="transactionAmount" placeholder="Example: 75.50" required>
+          </div>
+
+          <div class="field">
+            <label for="transactionNeedLevel">Need Level</label>
+            <select id="transactionNeedLevel">
+              <option value="Essential">Essential</option>
+              <option value="Useful">Useful</option>
+              <option value="Optional">Optional</option>
+              <option value="Impulse">Impulse</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="transactionNotes">Notes</label>
+            <textarea id="transactionNotes" placeholder="Example: Needed groceries for meal prep."></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button class="primary-button" id="transactionSubmitButton" type="submit">
+              Add Transaction
+            </button>
+
+            <button class="secondary-button hidden" id="cancelTransactionEditButton" type="button">
+              Cancel Edit
+            </button>
+          </div>
+        </form>
+
+      </div>
+
+      <div class="envelope-board">
+
+        <div class="envelope-column needs-column">
+          <div class="envelope-header">
+            <span>Needs</span>
+            <strong id="needsTotalDisplay">$0</strong>
+          </div>
+
+          <div class="envelope-list" id="needsList">
+            <div class="empty-state">No needs categories yet.</div>
+          </div>
+        </div>
+
+        <div class="envelope-column wants-column">
+          <div class="envelope-header">
+            <span>Wants</span>
+            <strong id="wantsTotalDisplay">$0</strong>
+          </div>
+
+          <div class="envelope-list" id="wantsList">
+            <div class="empty-state">No wants categories yet.</div>
+          </div>
+        </div>
+
+        <div class="envelope-column savings-column">
+          <div class="envelope-header">
+            <span>Savings</span>
+            <strong id="savingsBudgetDisplay">$0</strong>
+          </div>
+
+          <div class="envelope-list" id="savingsList">
+            <div class="empty-state">No savings categories yet.</div>
+          </div>
+        </div>
+
+        <div class="envelope-column debt-column">
+          <div class="envelope-header">
+            <span>Debt</span>
+            <strong id="debtBudgetDisplay">$0</strong>
+          </div>
+
+          <div class="envelope-list" id="debtBudgetList">
+            <div class="empty-state">No debt categories yet.</div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="savings-vault" id="savings-vault">
+
+      <div class="section-heading">
+        <p class="eyebrow">Savings Vault</p>
+        <h2>Turn goals into visible progress</h2>
+        <p>
+          Track savings goals, emergency fund progress, trip savings, investment starter goals, or big purchases.
+        </p>
+      </div>
+
+      <div class="goal-layout">
+
+        <form id="goalForm" class="form-card">
+          <h3>Add Savings Goal</h3>
+
+          <div class="field">
+            <label for="goalName">Goal Name</label>
+            <input type="text" id="goalName" placeholder="Example: Emergency Fund" required>
+          </div>
+
+          <div class="field">
+            <label for="goalTarget">Target Amount</label>
+            <input type="number" id="goalTarget" placeholder="Example: 5000" required>
+          </div>
+
+          <div class="field">
+            <label for="goalSaved">Amount Saved</label>
+            <input type="number" id="goalSaved" placeholder="Example: 850">
+          </div>
+
+          <div class="field">
+            <label for="goalDeadline">Deadline</label>
+            <input type="date" id="goalDeadline">
+          </div>
+
+          <div class="field">
+            <label for="goalPriority">Priority</label>
+            <select id="goalPriority">
+              <option value="High">High Priority</option>
+              <option value="Medium">Medium Priority</option>
+              <option value="Low">Low Priority</option>
+            </select>
+          </div>
+
+          <div class="form-actions">
+            <button class="primary-button" id="goalSubmitButton" type="submit">
+              Add Goal
+            </button>
+
+            <button class="secondary-button hidden" id="cancelGoalEditButton" type="button">
+              Cancel Edit
+            </button>
+          </div>
+        </form>
+
+        <div class="vault-panel">
+          <div class="vault-heading">
+            <p class="eyebrow">Goal Progress</p>
+            <h3>Your savings vault</h3>
+          </div>
+
+          <div class="goal-list" id="goalList">
+            <div class="empty-state">No savings goals yet.</div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="debt-strategy" id="debt-strategy">
+
+      <div class="section-heading">
+        <p class="eyebrow">Debt Strategy</p>
+        <h2>Make debt payoff measurable</h2>
+        <p>
+          Add debts, minimum payments, and extra payment ideas so MoneyQuest can help you see the payoff picture.
+        </p>
+      </div>
+
+      <div class="debt-layout">
+
+        <form id="debtForm" class="form-card">
+          <h3>Add Debt</h3>
+
+          <div class="field">
+            <label for="debtName">Debt Name</label>
+            <input type="text" id="debtName" placeholder="Example: Credit Card" required>
+          </div>
+
+          <div class="field">
+            <label for="debtBalance">Current Balance</label>
+            <input type="number" id="debtBalance" placeholder="Example: 1200" required>
+          </div>
+
+          <div class="field">
+            <label for="debtApr">APR</label>
+            <input type="number" id="debtApr" placeholder="Example: 24.99">
+          </div>
+
+          <div class="field">
+            <label for="debtMinimum">Minimum Payment</label>
+            <input type="number" id="debtMinimum" placeholder="Example: 50">
+          </div>
+
+          <div class="field">
+            <label for="debtExtra">Extra Payment</label>
+            <input type="number" id="debtExtra" placeholder="Example: 100">
+          </div>
+
+          <div class="form-actions">
+            <button class="primary-button" id="debtSubmitButton" type="submit">
+              Add Debt
+            </button>
+
+            <button class="secondary-button hidden" id="cancelDebtEditButton" type="button">
+              Cancel Edit
+            </button>
+          </div>
+        </form>
+
+        <div class="payoff-panel">
+          <div class="vault-heading">
+            <p class="eyebrow">Payoff Plan</p>
+            <h3>Tracked debts</h3>
+          </div>
+
+          <div class="debt-list" id="trackedDebtList">
+            <div class="empty-state">No debts tracked yet.</div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="backup-section" id="data-tools">
+
+      <div class="privacy-panel">
+        <p class="eyebrow">Privacy Note</p>
+        <h2>Your financial data stays in your browser</h2>
+        <p>
+          MoneyQuest AI uses local storage. Your income, spending, goals, debts, and notes are not uploaded to a server.
+          Export a backup file if you want to protect or move your data.
+        </p>
+      </div>
+
+      <div class="backup-tools">
+        <p class="eyebrow">Backup Tools</p>
+        <h2>Protect your money plan</h2>
+        <p>
+          Export Backup saves your full MoneyQuest data as a JSON file. Import Backup restores your setup, categories,
+          transactions, savings goals, and debts.
+        </p>
+
+        <div class="backup-actions">
+          <button class="primary-button" id="backupExportButton" type="button">
+            Export Backup
+          </button>
+
+          <button class="soft-button" id="backupImportButton" type="button">
+            Import Backup
+          </button>
+
+          <input type="file" id="backupFileInput" accept=".json,application/json" class="hidden-file-input">
+        </div>
+
+        <p class="backup-status" id="backupStatusText">
+          Tip: CSV is for spreadsheet review. Backup is for restoring the app.
+        </p>
+      </div>
+
+    </section>
+
+    <section class="money-report" id="money-report">
+
+      <div class="section-heading report-heading">
+        <div>
+          <p class="eyebrow">Money Report</p>
+          <h2>Your financial snapshot</h2>
+          <p>
+            Review spending, savings, debt, and financial clarity in one place.
+          </p>
+        </div>
+
+        <button class="danger-button" id="clearAllButton" type="button">
+          Reset All Data
+        </button>
+      </div>
+
+      <div class="report-grid">
+
+        <article class="report-card">
+          <span>Budgeted Total</span>
+          <strong id="budgetedTotalDisplay">$0</strong>
+          <p>All category limits</p>
+        </article>
+
+        <article class="report-card">
+          <span>Savings Rate</span>
+          <strong id="savingsRateDisplay">0%</strong>
+          <p>Saved vs income</p>
+        </article>
+
+        <article class="report-card">
+          <span>Impulse Spending</span>
+          <strong id="impulseSpendingDisplay">$0</strong>
+          <p>Tracked impulse expenses</p>
+        </article>
+
+        <article class="report-card">
+          <span>Monthly Debt Payments</span>
+          <strong id="monthlyDebtPaymentDisplay">$0</strong>
+          <p>Minimum plus extra payments</p>
+        </article>
+
+      </div>
+
+      <div class="data-controls">
+
+        <div class="field search-field">
+          <label for="searchInput">Search</label>
+          <input type="search" id="searchInput" placeholder="Search transactions, categories, goals, debts, notes">
+        </div>
+
+        <div class="field">
+          <label for="dataTypeFilter">Data Type</label>
+          <select id="dataTypeFilter">
+            <option value="All">All</option>
+            <option value="Categories">Categories</option>
+            <option value="Transactions">Transactions</option>
+            <option value="Goals">Goals</option>
+            <option value="Debts">Debts</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="sortSelect">Sort</label>
+          <select id="sortSelect">
+            <option value="newest">Newest</option>
+            <option value="oldest">Oldest</option>
+            <option value="highest">Highest Amount</option>
+            <option value="lowest">Lowest Amount</option>
+            <option value="priority">Priority First</option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="records-grid">
+
+        <section class="records-column">
+          <h3>Budget Categories</h3>
+
+          <div class="record-list" id="categoryRecordList">
+            <div class="empty-state">No categories saved yet.</div>
+          </div>
+        </section>
+
+        <section class="records-column">
+          <h3>Transactions</h3>
+
+          <div class="record-list" id="transactionRecordList">
+            <div class="empty-state">No transactions saved yet.</div>
+          </div>
+        </section>
+
+        <section class="records-column">
+          <h3>Goals and Debts</h3>
+
+          <div class="record-list" id="goalDebtRecordList">
+            <div class="empty-state">No goals or debts saved yet.</div>
+          </div>
+        </section>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</body>
+</html>
